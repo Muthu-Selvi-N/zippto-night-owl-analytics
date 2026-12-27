@@ -11,7 +11,7 @@ st.set_page_config(
 
 @st.cache_data
 def load_data():
-    return pd.read_csv("zippto_dashboard_data.csv")
+    return pd.read_csv("zippto_dashboard_data.csv.gz",compression="gzip")
 
 df = load_data()
 df["created_at_ist"] = pd.to_datetime(df["created_at_ist"])
